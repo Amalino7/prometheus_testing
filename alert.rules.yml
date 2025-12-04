@@ -1,0 +1,11 @@
+groups:
+  - name: webapp_alerts
+    rules:
+      - alert: HighServerErrors
+        expr: increase(http_request_duration_seconds_count{status_code="500"}[1m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} is returning 500 errors"
+          description: "Value: {{ $value }}"
